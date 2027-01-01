@@ -45,13 +45,12 @@ class DynamicArray:
     # --- Commit 3 (Core) + Commit 4 (Negative Indexing) ---
 
     def __getitem__(self, k: int) -> Any:
+        if k < 0:
+            k += self._n
         if not 0 <= k < self._n:
             raise IndexError('invalid index')
         return self._A[k]
-        
-        if k < 0:
-            k += self._n
-
+      
     def append(self, obj: Any) -> None:
         if self._n == self._capacity:
             self._resize(2 * self._capacity)
